@@ -1,0 +1,150 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  phone        String
+  passwordHash String
+  role         UserRole @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  subscriptions     UserSubscription[]
+  payments          Payment[]
+  checklistStatuses UserChecklistStatus[]
+}
+
+model SubscriptionPlan {
+  id          String  @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  category    PlanCategory
+  isActive    Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  subscriptions UserSubscription[]
+  payments      Payment[]
+}
+
+model UserSubscription {
+  id        String              @id @default(cuid())
+  userId    String
+  planId    String
+  status    SubscriptionStatus @default(INACTIVE)
+  startDate DateTime?
+  endDate   DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan SubscriptionPlan @relation(fields: [planId], references: [id])
+}
+
+model Payment {
+  id               String       @id @default(cuid())
+  userId           String
+  planId           String
+  amount           Int
+  paymentMethod    String
+  proofImageUrl    String?
+  status           PaymentStatus @default(PENDING_VERIFICATION)
+  createdAt        DateTime @default(now())
+  verifiedAt       DateTime?
+  verifiedByAdminId String?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan SubscriptionPlan @relation(fields: [planId], references: [id])
+}
+
+model SecurityChecklistItem {
+  id             String           @id @default(cuid())
+  category       ChecklistCategory
+  title          String
+  description    String
+  difficultyLevel DifficultyLevel
+  isActive       Boolean @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  userStatuses UserChecklistStatus[]
+
+  @@unique([title, category])
+}
+
+model UserChecklistStatus {
+  id             String     @id @default(cuid())
+  userId         String
+  checklistItemId String
+  status         ChecklistStatus @default(NOT_STARTED)
+  lastUpdatedAt   DateTime @default(now())
+
+  // Relations
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checklistItem SecurityChecklistItem @relation(fields: [checklistItemId], references: [id])
+}
+
+// Enums
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum PlanCategory {
+  DATA_PRIBADI
+  KEUANGAN
+  SOSIAL_MEDIA
+  ALL_IN_ONE
+}
+
+enum SubscriptionStatus {
+  INACTIVE
+  PENDING
+  ACTIVE
+  EXPIRED
+}
+
+enum PaymentStatus {
+  PENDING_VERIFICATION
+  VERIFIED
+  REJECTED
+}
+
+enum ChecklistCategory {
+  DATA_PRIBADI
+  KEUANGAN
+  SOSIAL_MEDIA
+  UMUM
+}
+
+enum DifficultyLevel {
+  MUDAH
+  SEDANG
+  SULIT
+}
+
+enum ChecklistStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  DONE
+}
