@@ -1,11 +1,12 @@
 'use client'
 
+// Tambahan ini yang penting
+export const dynamic = 'force-dynamic'
+
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Shield, ArrowLeft, Check, Star, Users, CreditCard, Smartphone } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+// lanjutkan sama persis seperti sebelumnya...
+
 
 interface Plan {
   id: string
@@ -162,11 +163,10 @@ export default function PlansPage() {
         {/* Plans Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {plans.map((plan) => (
-            <Card 
-              key={plan.id} 
-              className={`hover:shadow-lg transition-all cursor-pointer border-2 ${
-                selectedPlan === plan.id ? 'ring-2 ring-blue-500' : ''
-              } ${getPlanColor(plan.category)}`}
+            <Card
+              key={plan.id}
+              className={`hover:shadow-lg transition-all cursor-pointer border-2 ${selectedPlan === plan.id ? 'ring-2 ring-blue-500' : ''
+                } ${getPlanColor(plan.category)}`}
               onClick={() => handleSelectPlan(plan.id)}
             >
               <CardHeader className="text-center pb-4">
@@ -189,7 +189,7 @@ export default function PlansPage() {
                   </div>
                   <div className="text-sm text-gray-600">/ bulan</div>
                 </div>
-                
+
                 <p className="text-sm text-gray-700 mb-4">
                   {plan.description}
                 </p>
@@ -203,12 +203,11 @@ export default function PlansPage() {
                   ))}
                 </div>
 
-                <Button 
-                  className={`w-full ${
-                    plan.category === 'ALL_IN_ONE' 
-                      ? 'bg-yellow-600 hover:bg-yellow-700' 
+                <Button
+                  className={`w-full ${plan.category === 'ALL_IN_ONE'
+                      ? 'bg-yellow-600 hover:bg-yellow-700'
                       : 'bg-blue-600 hover:bg-blue-700'
-                  }`}
+                    }`}
                   onClick={(e) => {
                     e.stopPropagation()
                     handleSelectPlan(plan.id)
@@ -227,8 +226,8 @@ export default function PlansPage() {
             Penting: Keamanan adalah Tanggung Jawab Bersama
           </h3>
           <p className="text-yellow-700 leading-relaxed">
-            Tidak ada sistem yang bisa menjamin keamanan 100%. Paket ini membantu mengurangi risiko 
-            dan memberikan edukasi, tetapi Anda tetap harus waspada terhadap penipuan. 
+            Tidak ada sistem yang bisa menjamin keamanan 100%. Paket ini membantu mengurangi risiko
+            dan memberikan edukasi, tetapi Anda tetap harus waspada terhadap penipuan.
             Jangan pernah memberikan kode OTP atau password kepada siapa pun.
           </p>
         </div>

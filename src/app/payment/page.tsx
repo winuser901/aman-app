@@ -1,7 +1,12 @@
 'use client'
 
+// Tambahan ini yang penting
+export const dynamic = 'force-dynamic'
+
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+// lanjutkan sama persis seperti sebelumnya...
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -22,7 +27,7 @@ export default function PaymentPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const planId = searchParams.get('planId')
-  
+
   const [plan, setPlan] = useState<Plan | null>(null)
   const [loading, setLoading] = useState(true)
   const [uploading, setUploading] = useState(false)
@@ -79,7 +84,7 @@ export default function PaymentPage() {
         setError('Harap upload file gambar (JPG/PNG)')
         return
       }
-      
+
       // Check file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
         setError('Ukuran file maksimal 5MB')
@@ -234,7 +239,7 @@ export default function PaymentPage() {
                   <p><strong>Atas Nama:</strong> PT Aman Digital Indonesia</p>
                 </div>
               </div>
-              
+
               <div className="p-4 bg-gray-50 rounded-lg">
                 <h4 className="font-semibold mb-2">QRIS:</h4>
                 <p className="text-sm text-gray-600">
