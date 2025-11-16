@@ -3,7 +3,7 @@
 // Tambahan ini yang penting
 export const dynamic = 'force-dynamic'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 // lanjutkan sama persis seperti sebelumnya...
 
@@ -23,7 +23,7 @@ interface Plan {
   category: string
 }
 
-export default function PaymentPage() {
+function PaymentPageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const planId = searchParams.get('planId')
@@ -371,5 +371,19 @@ export default function PaymentPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function PaymentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-600">
+          Memuat halaman pembayaran...
+        </div>
+      }
+    >
+      <PaymentPageContent />
+    </Suspense>
   )
 }

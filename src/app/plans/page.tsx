@@ -4,7 +4,19 @@
 export const dynamic = 'force-dynamic'
 
 import { useState, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  ArrowLeft,
+  Check,
+  CreditCard,
+  Shield,
+  Smartphone,
+  Star,
+  Users
+} from 'lucide-react'
 // lanjutkan sama persis seperti sebelumnya...
 
 
